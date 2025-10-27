@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Ticket App</title>
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-container">
+                    <a href="index.html" class="nav-logo">TicketApp</a>
+                    <ul class="nav-links">
+                        <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+                        <li><a href="tickets.html" class="nav-link">Tickets</a></li>
+                        <li><span class="nav-link" id="userWelcome">Welcome, User</span></li>
+                        <li><button onclick="logout()" class="btn btn-secondary">Logout</button></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main>
+            <div class="container" style="padding: 2rem 0;">
+                <div style="margin-bottom: 2rem;">
+                    <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--gray-800);">
+                        Dashboard
+                    </h1>
+                    <p style="color: var(--gray-600); font-size: 1.125rem;">
+                        Welcome to your ticket management dashboard
+                    </p>
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" style="color: var(--primary-color);" id="totalTickets">
+                            0
+                        </div>
+                        <div class="stat-label">Total Tickets</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" style="color: var(--success-color);" id="openTickets">
+                            0
+                        </div>
+                        <div class="stat-label">Open Tickets</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" style="color: var(--warning-color);" id="inProgressTickets">
+                            0
+                        </div>
+                        <div class="stat-label">In Progress</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" style="color: var(--gray-500);" id="closedTickets">
+                            0
+                        </div>
+                        <div class="stat-label">Closed Tickets</div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Quick Actions</h2>
+                    </div>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="tickets.html" class="btn btn-primary">
+                            View All Tickets
+                        </a>
+                        <a href="tickets.html?action=create" class="btn btn-secondary">
+                            Create New Ticket
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Recent Activity</h2>
+                    </div>
+                    <div style="color: var(--gray-600);">
+                        <p>Your recent ticket activity will appear here.</p>
+                        <p>Navigate to the <a href="tickets.html">Tickets page</a> to manage your tickets.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <p>&copy; 2024 TicketApp - Multi-Framework Implementation. Built with React, Vue.js, and Twig.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script src="assets/app.js"></script>
+    <script>
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!isAuthenticated()) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Update user welcome
+            const user = getCurrentUser();
+            if (user) {
+                document.getElementById('userWelcome').textContent = `Welcome, ${user.name}`;
+            }
+
+            // Load and display statistics
+            loadDashboardStats();
+        });
+
+        function loadDashboardStats() {
+            const tickets = getTickets();
+            const stats = calculateStats(tickets);
+
+            document.getElementById('totalTickets').textContent = stats.total;
+            document.getElementById('openTickets').textContent = stats.open;
+            document.getElementById('inProgressTickets').textContent = stats.inProgress;
+            document.getElementById('closedTickets').textContent = stats.closed;
+        }
+    </script>
+</body>
+</html>
